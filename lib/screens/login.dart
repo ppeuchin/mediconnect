@@ -13,7 +13,8 @@ class _LoginState extends State<Login> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  
+  final _formGlobalKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,8 +48,7 @@ class _LoginState extends State<Login> {
             Padding(
               padding: const EdgeInsets.fromLTRB(18.0, 18, 18, 0),
               child: Form(
-                // TODO: GLOBAL KEY DEFINITION HERE
-                // key: GlobalKey(),
+                key: _formGlobalKey,
                 child: Column(
                 children: [
                   TextFormField(
@@ -60,13 +60,21 @@ class _LoginState extends State<Login> {
                         borderRadius: BorderRadius.circular(15)
                       ),
                     ),
-                    // TODO: ADD KEYBOARD INPUT TYPE - EMAIL and error stuff
-                    // keyboardType: ,
+                    keyboardType: TextInputType.emailAddress,
                     onChanged: (value) {
                       setState(() {
                         //TODO : ADD ONCHANGED FUNCTION
                         // TODO: ADD GLOBALKEY FOR CERTAIN CHECKS WHEN FORM IS SUBMITTED
                       });
+                    },
+                    validator: (value){
+                      // function to be called to validate the field when the form is being submitted
+                      if(value!.isEmpty){
+                        return "Email is required";
+                      } else {
+                        // check if the email format is valid and all
+                      }
+                      return null;
                     },
                   ),
                   SizedBox(height: 15,),
@@ -93,7 +101,10 @@ class _LoginState extends State<Login> {
                             backgroundColor: WidgetStatePropertyAll(Colors.teal[900]),
                             foregroundColor: WidgetStatePropertyAll(Colors.white)
                           ),
-                          onPressed: (){}, 
+                          onPressed: (){
+                            // function for when the login button is pressed
+                            _formGlobalKey.currentState!.validate();
+                          }, 
                           child: Text(
                             'Login',
                             style: TextStyle(
